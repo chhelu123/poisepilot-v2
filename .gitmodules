@@ -1,0 +1,6 @@
+[submodule "premium"]
+	path = premium
+	url = https://github.com/chhelu123/poisepilot-premium.git
+[submodule "poisepilot-api"]
+	path = poisepilot-api
+	url = https://github.com/chhelu123/poisepilot-backend.git

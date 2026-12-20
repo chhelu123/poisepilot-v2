@@ -1,0 +1,56 @@
+name: Release Windows
+
+# Builds the Windows installer (NSIS, x64, unsigned) and uploads it to the GitHub
+# release for the given tag in this repository. Run it from the Actions tab
+# (Run workflow) after the release exists, or with: gh workflow run release-windows.yml -f tag=v1.0.2
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to upload to (for example v1.0.2)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build renderer
+        run: npm run build
+
+      - name: Build Electron main process (core, no premium submodule)
+        run: npm run build:electron:core-smoke
+
+      - name: Verify required local models present
+        run: node scripts/download-models.js --verify
+
+      - name: Build native module
+        run: npm run build:native
+
+      - name: Package installer
+        run: node scripts/package-app.js --win nsis --x64 --publish never
+
+      - name: Upload to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          ls -la release
+          gh release upload "$TAG" release/*.exe release/*.exe.blockmap release/latest.yml --clobber --repo "$GITHUB_REPOSITORY"

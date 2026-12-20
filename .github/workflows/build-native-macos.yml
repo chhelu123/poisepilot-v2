@@ -1,0 +1,40 @@
+name: Build native audio module (macOS)
+
+# Builds only native-module/index.darwin-arm64.node (system audio + mic
+# capture) on a GitHub Mac, which has Xcode, and uploads it as an artifact.
+# Run it by hand from the Actions tab or with: gh workflow run build-native-macos.yml
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+
+      - name: Install the napi CLI
+        run: npm install --no-save --ignore-scripts @napi-rs/cli@$(node -p "require('./package-lock.json').packages['node_modules/@napi-rs/cli'].version")
+
+      - name: Build
+        run: npm run build:native
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-darwin-arm64
+          path: native-module/index.darwin-arm64.node
+          if-no-files-found: error

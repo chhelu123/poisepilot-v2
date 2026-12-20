@@ -1,0 +1,322 @@
+/* ── PoisePilot theme ────────────────────────────────────────────────────────
+   The app's own look, taken from poisepilot.com: Space Grotesk for text,
+   DM Mono for labels and buttons, Newsreader for headlines, and the site's
+   ink + blue palette. Loaded last (main.tsx), so these values replace the
+   older theme everywhere they are read.
+
+   Fonts are bundled (src/font/PoisePilotWeb, SIL Open Font License) so the
+   packaged app renders them offline.
+   ─────────────────────────────────────────────────────────────────────── */
+
+@font-face { font-family: 'Space Grotesk'; src: url('./font/PoisePilotWeb/SpaceGrotesk-300-700-latin.woff2') format('woff2'); font-weight: 300 700; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Space Grotesk'; src: url('./font/PoisePilotWeb/SpaceGrotesk-300-700-latin-ext.woff2') format('woff2'); font-weight: 300 700; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'DM Mono'; src: url('./font/PoisePilotWeb/DMMono-400-latin.woff2') format('woff2'); font-weight: 400; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'DM Mono'; src: url('./font/PoisePilotWeb/DMMono-500-latin.woff2') format('woff2'); font-weight: 500; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'DM Mono'; src: url('./font/PoisePilotWeb/DMMono-400-latin-ext.woff2') format('woff2'); font-weight: 400; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'DM Mono'; src: url('./font/PoisePilotWeb/DMMono-500-latin-ext.woff2') format('woff2'); font-weight: 500; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Newsreader'; src: url('./font/PoisePilotWeb/Newsreader-400-500-latin.woff2') format('woff2'); font-weight: 400 500; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Newsreader'; src: url('./font/PoisePilotWeb/Newsreader-400-500-latin-ext.woff2') format('woff2'); font-weight: 400 500; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* ═══ Tokens ════════════════════════════════════════════════════════════ */
+
+:root {
+  --pp-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --pp-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --pp-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-system: var(--pp-sans);
+  --font-title: var(--pp-sans);
+
+  /* Accent: poisepilot.com blue. The old scale's names are kept so every
+     component that reads them follows. */
+  --periwinkle-50:  #F5F2FF;
+  --periwinkle-100: #EBE5FF;
+  --periwinkle-200: #D5CAFF;
+  --periwinkle-300: #B3A1FF; /* dark-mode accent */
+  --periwinkle-400: #8F72FF;
+  --periwinkle-500: #7C5CFF;
+  --periwinkle-600: #6D4AFF; /* light-mode accent, the site's --blue */
+  --periwinkle-700: #5232D6;
+  --periwinkle-800: #2E1F6B; /* the site's --navy */
+  --periwinkle-900: #120D22; /* the site's --ink */
+  --periwinkle-on-accent-dark: #120D22;
+  --periwinkle-on-accent-light: #FFFFFF;
+  --btn-primary-hover: #D5CAFF;
+  --accent-hover: #D5CAFF;
+  --hotword-color: #C2B5FF;
+
+  /* Dark surfaces: the site's ink, deepened. Blue-black instead of grey. */
+  --bg-primary: #0A0812;
+  --bg-secondary: #0E0B18;
+  --bg-sidebar: #0E0B18;
+  --bg-main: #120E1F;
+  --bg-card: #19142A;
+  --bg-elevated: #18132A;
+  --bg-input: #19142A;
+  --bg-component: #211A38;
+  --bg-toggle-switch: #2C2445;
+  --bg-item-surface: #1E1834;
+  --bg-item-active: #251E40;
+  --bg-row-hover: #251E40;
+  --text-primary: #F6F4FA;
+  --text-secondary: #A49DB8;
+  --text-tertiary: #6E6787;
+  --border-muted: #2C2445;
+
+  /* Meeting overlay glass, tinted ink instead of neutral grey. */
+  --overlay-bg: rgba(18, 13, 34, 0.68);
+  --overlay-panel-bg: rgb(18 13 34 / calc(0.05 + (var(--overlay-opacity) * 0.55)));
+  --overlay-pill-bg: rgb(18 13 34 / calc(0.04 + (var(--overlay-opacity) * 0.48)));
+  --overlay-transcript-bg: rgb(18 13 34 / calc(0.02 + (var(--overlay-opacity) * 0.24)));
+}
+
+[data-settings-theme="periwinkle"] {
+  --bg-card: #19142A;
+  --bg-settings-tile: #241D3E;
+  --accent-hover: #D5CAFF;
+  --btn-primary-hover: #D5CAFF;
+}
+
+/* Light: white cards on the site's soft grey, ink text, the site's hairlines. */
+[data-theme='light'] {
+  --bg-primary: #F4F5F7;
+  --bg-secondary: #EEF0F3;
+  --bg-main: #F4F5F7;
+  --bg-sidebar: #EEF0F3;
+  --bg-elevated: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-input: #F1F3F6;
+  --bg-component: #E6E8EC;
+  --bg-item-surface: #EEF0F3;
+  --bg-row-hover: #E6E8EC;
+  --bg-toggle-switch: #D6DAE1;
+  --text-primary: #120D22;
+  --text-secondary: #5B6372;
+  --text-tertiary: #8A919E;
+  --border-subtle: #E6E8EC;
+  --border-muted: #D6DAE1;
+  --ai-response-text: #120D22;
+  --ai-response-link: #6D4AFF;
+  --hotword-color: #5232D6;
+  --overlay-bg: rgba(255, 255, 255, 0.84);
+  --overlay-panel-bg: rgb(255 255 255 / calc(0.22 + (var(--overlay-opacity) * 0.50)));
+  --overlay-text-primary: rgba(18, 13, 34, 0.96);
+  --overlay-text-secondary: rgba(91, 99, 114, 0.96);
+  --overlay-text-muted: rgba(138, 145, 158, 0.96);
+  --overlay-text-strong: #120D22;
+  --overlay-border: rgba(18, 13, 34, 0.12);
+  /* Selected rows and tabs: a light purple tint, readable with dark text. */
+  --bg-item-active: #EBE5FF;
+}
+[data-theme='light'] [data-settings-theme="periwinkle"] {
+  --bg-card: #FFFFFF;
+  --bg-settings-tile: #F5F2FF;
+  --accent-hover: var(--periwinkle-700);
+  --btn-primary-hover: var(--periwinkle-700);
+}
+
+/* Switches: one solid site blue, both themes. */
+:root, [data-theme='light'], [data-theme='dark'] {
+  --toggle-on: #6D4AFF;
+  --toggle-on-track: #6D4AFF;
+}
+
+/* ═══ Type ══════════════════════════════════════════════════════════════ */
+
+html, body { font-family: var(--pp-sans); }
+
+/* Many panels set their own font inline (the system font stack). Space
+   Grotesk wins everywhere except code, keyboard keys and anything already
+   marked mono. */
+body *:not(code):not(code *):not(pre):not(pre *):not(kbd):not(kbd *):not(samp):not(.font-mono):not(.font-mono *):not(.pp-mono):not(.pp-serif):not(svg):not(svg *) {
+  font-family: var(--pp-sans) !important;
+}
+
+code, pre, kbd, samp, .font-mono { font-family: var(--pp-mono) !important; }
+.pp-mono { font-family: var(--pp-mono) !important; }
+.pp-serif { font-family: var(--pp-serif) !important; }
+
+/* Space Grotesk runs wide: pull tracking in slightly so layouts sized for
+   SF Pro keep their line breaks. */
+body { letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+
+/* Settings titles and headings: the site's h3, medium weight, tight tracking. */
+.settings-title { font-weight: 500 !important; letter-spacing: -0.015em !important; }
+.settings-heading { font-weight: 500 !important; letter-spacing: -0.025em !important; font-size: 20px !important; }
+
+/* The site's eyebrow labels: small mono caps. Section labels already set in
+   uppercase pick this up. */
+.uppercase { font-family: var(--pp-mono) !important; letter-spacing: 0.12em !important; }
+
+/* ═══ Buttons ═══════════════════════════════════════════════════════════ */
+
+/* The site's buttons are plain rectangles with mono uppercase labels. Filled
+   accent buttons follow it; icon buttons and toggles keep their shape. */
+button.bg-accent-primary,
+button.bg-button-primary-bg,
+button.bg-legacy-action-bg {
+  border-radius: 4px !important;
+  font-family: var(--pp-mono) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+/* Focus ring in the site blue. */
+:focus-visible { outline-color: var(--accent-primary); }
+
+/* Selection in the site blue. */
+::selection { background: color-mix(in srgb, #6D4AFF 32%, transparent); }
+
+/* ═══ Home ══════════════════════════════════════════════════════════════ */
+
+/* Start button: the site's flat rectangle, no gloss, no glow. */
+.launcher-cta.pp-cta { box-shadow: none !important; backdrop-filter: none !important; }
+.launcher-cta.pp-cta:hover { filter: brightness(1.08); }
+.launcher-cta.pp-cta .uppercase { letter-spacing: 0.14em !important; }
+
+/* Switch OFF track: ink instead of the old neutral grey. */
+:root, [data-theme='dark'] { --toggle-off: #2A3350; }
+[data-theme='light'] { --toggle-off: #D6DAE1; }
+
+/* ═══ Meeting overlay ═══════════════════════════════════════════════════
+   The site's look on the overlay: a flat ink panel with a hairline edge,
+   square buttons with mono uppercase labels, a square input and a solid
+   blue send button. No glossy "jelly" lenses or pill shapes. Colours come
+   from currentColor so the same rules work on the dark and light overlay. */
+
+.overlay-shell-surface { border-radius: 12px !important; }
+.overlay-shell-container { box-shadow: 0 18px 50px rgba(3, 7, 18, 0.35) !important; }
+
+/* Action buttons (What to answer, Clarify, Recap…) and the model chip. */
+.overlay-shell-surface .hlg-button,
+.hlg-button.hero-pill {
+  border-radius: 4px !important;
+  background: color-mix(in srgb, currentColor 6%, transparent) !important;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.hlg-button.hero-pill:hover { background: color-mix(in srgb, currentColor 12%, transparent) !important; border-color: color-mix(in srgb, currentColor 30%, transparent) !important; }
+.hlg-lens, .hlg-button::before, .hlg-button::after { display: none !important; }
+.hlg-button.hero-pill .hlg-label {
+  font-family: var(--pp-mono) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+}
+
+/* Send: solid site blue square. */
+.hlg-button.hero-send {
+  border-radius: 4px !important;
+  background: #6D4AFF !important;
+  border: 0 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+/* Your question in the chat: a flat navy block instead of a glossy bubble. */
+.hlg-button.hero-bubble, div.hlg-button.hlg {
+  border-radius: 6px !important;
+  background: #2E1F6B !important;
+  border: 0 !important;
+  color: #F6F4FA !important;
+}
+
+/* Ask box. */
+.overlay-input-surface { border-radius: 6px !important; }
+
+/* Round chips and icon buttons in the overlay become small squares. */
+.overlay-chip-surface, .overlay-icon-surface, .overlay-resize-toggle-surface,
+.overlay-shell-surface .rounded-full:not(.animate-ping):not([class*="h-[9px]"]):not([class*="w-2"]):not([class*="h-2"]) {
+  border-radius: 6px !important;
+}
+.overlay-chip-surface {
+  font-family: var(--pp-mono) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em !important;
+  font-size: 10.5px !important;
+}
+
+/* ═══ Overlay, poisepilot-new look (2026-12-19) ═════════════════════════
+   Matches poisepilot-new's overlay: a dark ink panel at 88% with an 18px
+   blur, square corners everywhere, faint white square buttons, a square ask
+   box and a solid blue square send button. The overlay window is always
+   dark (themeTransition.mjs), so these are fixed colours. */
+[data-interface-theme="lavender"] {
+  --lv-glass: 18 13 34 !important;
+  --lv-body: rgba(18, 13, 34, 0.88) !important;
+  --lv-float: rgba(18, 13, 34, 0.88) !important;
+  --lv-blur: 18px !important;
+  --lv-pill-blur: 18px !important;
+  --lv-q-bg: #2E1F6B !important;
+  --lv-q-edge: rgba(126, 168, 245, 0.25) !important;
+  --lv-q-ink: #F6F4FA !important;
+  --lv-rim: inset 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+  --lv-hairline: 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+}
+.overlay-shell-surface,
+.overlay-shell-container,
+.overlay-input-surface,
+.overlay-chip-surface, .overlay-icon-surface, .overlay-resize-toggle-surface,
+.overlay-shell-surface .hlg-button,
+.hlg-button.hero-pill, .hlg-button.hero-send, .hlg-button.hero-bubble, div.hlg-button.hlg,
+.overlay-shell-surface [class*="rounded"]:not(.animate-ping):not([class*="h-[9px]"]):not([class*="w-2"]):not([class*="h-2"]) {
+  border-radius: 0 !important;
+}
+.overlay-shell-surface {
+  backdrop-filter: blur(18px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.4) !important;
+}
+.overlay-shell-container { box-shadow: 0 18px 40px rgba(10, 6, 30, 0.35) !important; }
+.overlay-shell-surface .hlg-button,
+.hlg-button.hero-pill {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #F6F4FA !important;
+}
+.hlg-button.hero-pill:hover {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+.overlay-input-surface {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.hlg-button.hero-send { background: #6D4AFF !important; }
+.hlg-button.hero-send:hover { background: #5B3AE8 !important; }
+/* Notices inside the overlay: square, flat. */
+.ov-banner { border-radius: 0 !important; background: rgba(255, 255, 255, 0.05) !important; border: 1px solid rgba(255, 255, 255, 0.08) !important; }
+.ov-banner .lg-button, .ov-banner .lg-lens { border-radius: 0 !important; }
+.ov-banner .lg-lens { display: none !important; }
+.ov-banner .ov-banner-btn--primary { background: #6D4AFF !important; color: #fff !important; box-shadow: none !important; border: 0 !important; }
+
+/* The overlay panel is always dark, so its ink is always light, including
+   the overlay preview inside Settings (which sits in the light app). */
+[data-interface-theme="lavender"],
+[data-theme='light'] [data-interface-theme="lavender"],
+[data-theme='dark'] [data-interface-theme="lavender"] {
+  --lv-ink: #F6F4FA !important;
+  --lv-ink-2: rgba(246, 244, 250, 0.74) !important;
+  --lv-ink-3: rgba(246, 244, 250, 0.56) !important;
+  --lv-chip: rgba(255, 255, 255, 0.08) !important;
+  --lv-field: rgba(255, 255, 255, 0.05) !important;
+  --text-primary: #F6F4FA !important;
+  --text-secondary: #B8B1CC !important;
+  --text-tertiary: #8C85A3 !important;
+  --border-subtle: rgba(255, 255, 255, 0.10) !important;
+  --border-muted: rgba(255, 255, 255, 0.14) !important;
+  --ai-response-text: #F6F4FA !important;
+  --ai-response-link: #B3A1FF !important;
+  --hotword-color: #C2B5FF !important;
+}
