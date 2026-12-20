@@ -39,6 +39,7 @@ jobs:
       - name: Build and package (core, no premium submodule)
         env:
           POISEPILOT_CORE_SMOKE: '1'
+          POISEPILOT_NO_CALENDAR: '1'
         run: npm run app:build -- --publish never
 
       - name: Upload to the release

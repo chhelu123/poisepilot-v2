@@ -43,6 +43,8 @@ jobs:
         run: npm run build:native
 
       - name: Package installer
+        env:
+          POISEPILOT_NO_CALENDAR: '1'
         run: node scripts/package-app.js --win nsis --x64 --publish never
 
       - name: Upload to the release

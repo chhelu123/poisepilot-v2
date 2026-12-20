@@ -183,7 +183,8 @@ function recoverFromKilledRun() {
 {
   const { calendarSecretProblem, isUnpackedDirBuild } = require('./lib/calendar-client-secret.cjs');
   const problem = calendarSecretProblem(path.join(__dirname, '..'));
-  if (problem && isUnpackedDirBuild(builderArgs)) {
+  // POISEPILOT_NO_CALENDAR=1: release builds without calendar sync (calendar is not offered in the app for now).
+  if (problem && (isUnpackedDirBuild(builderArgs) || process.env.POISEPILOT_NO_CALENDAR === '1')) {
     console.warn(`[package-app] WARNING: calendar sync will not work in this build. ${problem}`);
   } else if (problem) {
     console.error(`[package-app] Refusing to package: ${problem}`);
